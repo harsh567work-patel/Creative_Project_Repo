@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linker-bot"
+version = "0.1.0"
+description = "Discord Workspace Bot using Vertical Slice Architecture"
+requires-python = ">=3.11"
+dependencies = [
+    "discord.py>=2.4",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy[asyncio]>=2.0",
+    "psycopg[binary,pool]>=3.2",
+    "alembic>=1.14",
+    "procrastinate>=2.15",
+    "pydantic-settings>=2.6",
+    "cryptography>=43.0",
+    "google-auth>=2.35",
+    "google-auth-oauthlib>=1.2",
+    "google-api-python-client>=2.150",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "aiosqlite>=0.20",
+    "httpx>=0.27",
+    "ruff>=0.7",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["app"]
+python_files = ["test_*.py"]
+
+[tool.ruff.lint]
+ignore = ["B008"]
