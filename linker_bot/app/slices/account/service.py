@@ -1,4 +1,5 @@
 import secrets
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -67,6 +68,7 @@ async def start_link(
     discord_display_name: str,
     *,
     google_client: GoogleOAuthClientProtocol,
+    scopes: Sequence[str] | None = None,
     ttl_seconds: int = 600,
     now: datetime | None = None,
 ) -> str:
@@ -84,7 +86,7 @@ async def start_link(
     )
     session.add(oauth_state)
     await session.commit()
-    return google_client.build_authorization_url(state_token)
+    return google_client.build_authorization_url(state_token, scopes=scopes)
 
 
 async def get_pending_link(
@@ -177,7 +179,8 @@ async def complete_link(
         if encrypted_refresh is not None:
             existing_conn.encrypted_refresh_token = encrypted_refresh
         existing_conn.token_expiry = tokens.expires_at
-        existing_conn.scopes = scopes_str
+        merged_scopes = sorted(set(existing_conn.scopes.split()) | set(tokens.scopes))
+        existing_conn.scopes = " ".join(merged_scopes)
         existing_conn.status = "active"
         existing_conn.relink_notified_at = None
         existing_conn.updated_at = ts

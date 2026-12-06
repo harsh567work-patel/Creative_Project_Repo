@@ -1,3 +1,4 @@
+import os
 import threading
 import time
 from collections.abc import Callable, Sequence
@@ -111,6 +112,7 @@ class GoogleOAuthClient:
         )
 
         def _do_exchange() -> Credentials:
+            os.environ.setdefault("OAUTHLIB_RELAX_TOKEN_SCOPE", "1")
             flow.fetch_token(code=code)
             return flow.credentials
 
