@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 
+import app.slices.reminders.jobs
 import app.slices.status.jobs  # noqa: F401
 from app.core.config import get_settings
 from app.core.db import get_session_factory

@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 import app.core.members
 import app.slices.account.models
+import app.slices.reminders.models
 import app.slices.status.models  # noqa: F401
 from app.core.config import get_settings
 from app.core.db import Base
